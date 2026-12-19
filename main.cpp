@@ -1,17 +1,62 @@
 #include <string>
 #include <vector>
 
-void xor_checksum() {
-    int values[4] = {12, 7, 25, 40};
-    int checksum = 0;
-    for (int i = 0; i < 4; ++i) checksum ^= values[i];
-    (void)checksum;
+void reflect_point_across_y_axis() {
+    int px = -6, py = 9;
+    int mirrored_x = -px;
+    int mirrored_y = py;
+    int distance_to_axis = px < 0 ? -px : px;
+    int separation = mirrored_x - px;
+    separation = separation < 0 ? -separation : separation;
+    int result = separation + distance_to_axis + mirrored_y;
+    (void)result;
 }
 
-void triangular_number() {
-    int n = 12;
-    int tri = n * (n + 1) / 2;
-    (void)tri;
+void compute_max_row_sum_norm() {
+    std::vector<std::vector<int>> m = {{1, -2, 3}, {4, 5, -6}, {-7, 0, 2}};
+    int infinity_norm = 0, one_norm = 0;
+    for (const auto& row : m) {
+        int s = 0;
+        for (int v : row) s += v < 0 ? -v : v;
+        if (s > infinity_norm) infinity_norm = s;
+    }
+    for (std::size_t c = 0; c < m[0].size(); ++c) {
+        int s = 0;
+        for (const auto& row : m) s += row[c] < 0 ? -row[c] : row[c];
+        if (s > one_norm) one_norm = s;
+    }
+    int result = infinity_norm * 100 + one_norm;
+    (void)result;
+}
+
+void compute_crc8_bitwise() {
+    std::string data = "123456789";
+    unsigned int crc = 0u;
+    for (char ch : data) {
+        crc ^= static_cast<unsigned char>(ch);
+        for (int bit = 0; bit < 8; ++bit) {
+            crc = (crc & 0x80u) ? ((crc << 1) ^ 0x07u) : (crc << 1);
+            crc &= 0xFFu;
+        }
+    }
+    unsigned int result = crc;
+    (void)result;
+}
+
+void select_bits_by_condition() {
+    unsigned int condition = 0xFF00FF00u;
+    unsigned int when_true = 0x12345678u;
+    unsigned int when_false = 0x9ABCDEF0u;
+    unsigned int chosen = (condition & when_true) | (~condition & when_false);
+    int picked_true = 0;
+    for (unsigned int bit = 0; bit < 32u; ++bit) {
+        if (((condition >> bit) & 1u) && (((chosen >> bit) & 1u) == ((when_true >> bit) & 1u))) {
+            ++picked_true;
+        }
+    }
+    unsigned int result = chosen;
+    (void)picked_true;
+    (void)result;
 }
 
 extern "C" int lucid_fjord();
@@ -20,8 +65,10 @@ extern "C" void prime_ember();
 extern "C" void hidden_beacon();
 
 int main() {
-    xor_checksum();
-    triangular_number();
+    reflect_point_across_y_axis();
+    compute_max_row_sum_norm();
+    compute_crc8_bitwise();
+    select_bits_by_condition();
     calm_harbor();
     prime_ember();
     hidden_beacon();
