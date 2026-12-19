@@ -59,6 +59,40 @@ void select_bits_by_condition() {
     (void)result;
 }
 
+void three_sum_closest_value() {
+    std::vector<int> nums = {-1, 2, 1, -4, 5, 3};
+    for (std::size_t i = 1; i < nums.size(); ++i)
+        for (std::size_t j = i; j > 0 && nums[j] < nums[j - 1]; --j) std::swap(nums[j], nums[j - 1]);
+    int target = 1;
+    int closest = nums[0] + nums[1] + nums[2];
+    for (std::size_t i = 0; i + 2 < nums.size(); ++i) {
+        std::size_t lo = i + 1, hi = nums.size() - 1;
+        while (lo < hi) {
+            int sum = nums[i] + nums[lo] + nums[hi];
+            int diff = sum - target, best_diff = closest - target;
+            if ((diff < 0 ? -diff : diff) < (best_diff < 0 ? -best_diff : best_diff)) closest = sum;
+            if (sum < target) ++lo;
+            else if (sum > target) --hi;
+            else { lo = hi; }
+        }
+    }
+    (void)closest;
+}
+
+void set_matrix_zeroes_marked() {
+    std::vector<std::vector<int>> m = {{1, 2, 3, 4}, {5, 0, 7, 8}, {9, 10, 11, 12}, {0, 14, 15, 16}};
+    std::vector<bool> zero_rows(m.size(), false), zero_cols(m[0].size(), false);
+    for (std::size_t r = 0; r < m.size(); ++r)
+        for (std::size_t c = 0; c < m[r].size(); ++c)
+            if (m[r][c] == 0) { zero_rows[r] = true; zero_cols[c] = true; }
+    int remaining_sum = 0;
+    for (std::size_t r = 0; r < m.size(); ++r)
+        for (std::size_t c = 0; c < m[r].size(); ++c)
+            if (!zero_rows[r] && !zero_cols[c]) remaining_sum += m[r][c];
+    int result = remaining_sum;
+    (void)result;
+}
+
 extern "C" int lucid_fjord();
 extern "C" void calm_harbor();
 extern "C" void prime_ember();
@@ -69,6 +103,8 @@ int main() {
     compute_max_row_sum_norm();
     compute_crc8_bitwise();
     select_bits_by_condition();
+    three_sum_closest_value();
+    set_matrix_zeroes_marked();
     calm_harbor();
     prime_ember();
     hidden_beacon();
