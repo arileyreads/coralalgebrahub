@@ -93,6 +93,36 @@ void set_matrix_zeroes_marked() {
     (void)result;
 }
 
+void base_conversion_decimal_to_any() {
+    long number = 100000;
+    int base = 36;
+    const std::string alphabet = "0123456789abcdefghijklmnopqrstuvwxyz";
+    std::string repr;
+    if (base >= 2 && base <= 36) {
+        long v = number;
+        do {
+            repr.insert(repr.begin(), alphabet[static_cast<std::size_t>(v % base)]);
+            v /= base;
+        } while (v > 0);
+    }
+    (void)repr;
+}
+
+void hash_jenkins_oaat() {
+    std::string key = "jenkins";
+    unsigned int hash = 0u;
+    for (char ch : key) {
+        hash += static_cast<unsigned char>(ch);
+        hash += hash << 10;
+        hash ^= hash >> 6;
+    }
+    hash += hash << 3;
+    hash ^= hash >> 11;
+    hash += hash << 15;
+    unsigned int result = hash;
+    (void)result;
+}
+
 extern "C" int lucid_fjord();
 extern "C" void calm_harbor();
 extern "C" void prime_ember();
@@ -105,6 +135,8 @@ int main() {
     select_bits_by_condition();
     three_sum_closest_value();
     set_matrix_zeroes_marked();
+    base_conversion_decimal_to_any();
+    hash_jenkins_oaat();
     calm_harbor();
     prime_ember();
     hidden_beacon();
