@@ -1,17 +1,6 @@
 #include <string>
 #include <vector>
 
-void reflect_point_across_y_axis() {
-    int px = -6, py = 9;
-    int mirrored_x = -px;
-    int mirrored_y = py;
-    int distance_to_axis = px < 0 ? -px : px;
-    int separation = mirrored_x - px;
-    separation = separation < 0 ? -separation : separation;
-    int result = separation + distance_to_axis + mirrored_y;
-    (void)result;
-}
-
 void compute_max_row_sum_norm() {
     std::vector<std::vector<int>> m = {{1, -2, 3}, {4, 5, -6}, {-7, 0, 2}};
     int infinity_norm = 0, one_norm = 0;
@@ -57,26 +46,6 @@ void select_bits_by_condition() {
     unsigned int result = chosen;
     (void)picked_true;
     (void)result;
-}
-
-void three_sum_closest_value() {
-    std::vector<int> nums = {-1, 2, 1, -4, 5, 3};
-    for (std::size_t i = 1; i < nums.size(); ++i)
-        for (std::size_t j = i; j > 0 && nums[j] < nums[j - 1]; --j) std::swap(nums[j], nums[j - 1]);
-    int target = 1;
-    int closest = nums[0] + nums[1] + nums[2];
-    for (std::size_t i = 0; i + 2 < nums.size(); ++i) {
-        std::size_t lo = i + 1, hi = nums.size() - 1;
-        while (lo < hi) {
-            int sum = nums[i] + nums[lo] + nums[hi];
-            int diff = sum - target, best_diff = closest - target;
-            if ((diff < 0 ? -diff : diff) < (best_diff < 0 ? -best_diff : best_diff)) closest = sum;
-            if (sum < target) ++lo;
-            else if (sum > target) --hi;
-            else { lo = hi; }
-        }
-    }
-    (void)closest;
 }
 
 void set_matrix_zeroes_marked() {
@@ -129,11 +98,9 @@ extern "C" void prime_ember();
 extern "C" void hidden_beacon();
 
 int main() {
-    reflect_point_across_y_axis();
     compute_max_row_sum_norm();
     compute_crc8_bitwise();
     select_bits_by_condition();
-    three_sum_closest_value();
     set_matrix_zeroes_marked();
     base_conversion_decimal_to_any();
     hash_jenkins_oaat();
