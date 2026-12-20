@@ -123,6 +123,36 @@ void three_sum_closest_value() {
     (void)closest;
 }
 
+void format_factorization_exponents() {
+    int value = 2 * 2 * 3 * 5 * 5 * 5 * 7 * 11;
+    std::string text;
+    for (int p = 2; p <= value; ++p) {
+        int exponent = 0;
+        while (value % p == 0) {
+            ++exponent;
+            value /= p;
+        }
+        if (exponent > 0) text += std::to_string(p) + "^" + std::to_string(exponent) + " ";
+    }
+    (void)text;
+}
+
+void count_primitive_pythagorean_triples() {
+    int limit = 100;
+    int triples = 0;
+    for (int m = 2; m * m < limit; ++m) {
+        for (int k = 1; k < m; ++k) {
+            if ((m - k) % 2 == 0) continue;
+            int a = m * m - k * k, b = 2 * m * k, c = m * m + k * k;
+            if (c > limit) continue;
+            int x = a, y = b;
+            while (y) { int t = x % y; x = y; y = t; }
+            if (x == 1) ++triples;
+        }
+    }
+    (void)triples;
+}
+
 extern "C" int lucid_fjord();
 extern "C" void calm_harbor();
 extern "C" void prime_ember();
@@ -137,6 +167,8 @@ int main() {
     hash_jenkins_oaat();
     reflect_point_across_y_axis();
     three_sum_closest_value();
+    format_factorization_exponents();
+    count_primitive_pythagorean_triples();
     calm_harbor();
     prime_ember();
     hidden_beacon();
