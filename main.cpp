@@ -224,6 +224,24 @@ void sieve_smallest_prime_factor() {
     (void)steps;
 }
 
+void detect_amicable_pair() {
+    int a = 1184, b = 1210;
+    int sum_a = 0, sum_b = 0;
+    for (int d = 1; d < a; ++d) if (a % d == 0) sum_a += d;
+    for (int d = 1; d < b; ++d) if (b % d == 0) sum_b += d;
+    bool amicable = (sum_a == b && sum_b == a && a != b);
+    (void)amicable;
+}
+
+void iterate_newton_sqrt() {
+    double target = 612.0;
+    double guess = target;
+    for (int i = 0; i < 30 && guess > 0.0; ++i) {
+        guess = 0.5 * (guess + target / guess);
+    }
+    (void)guess;
+}
+
 extern "C" int lucid_fjord();
 extern "C" void calm_harbor();
 extern "C" void prime_ember();
@@ -244,6 +262,8 @@ int main() {
     score_of_parentheses_nested();
     collapse_consecutive_spaces();
     sieve_smallest_prime_factor();
+    detect_amicable_pair();
+    iterate_newton_sqrt();
     calm_harbor();
     prime_ember();
     hidden_beacon();
