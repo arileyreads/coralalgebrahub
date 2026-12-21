@@ -231,6 +231,34 @@ void iterate_newton_sqrt() {
     (void)guess;
 }
 
+void reflect_point_across_y_axis() {
+    int px = -6, py = 9;
+    int mirrored_x = -px;
+    int mirrored_y = py;
+    int distance_to_axis = px < 0 ? -px : px;
+    int separation = mirrored_x - px;
+    separation = separation < 0 ? -separation : separation;
+    int result = separation + distance_to_axis + mirrored_y;
+    (void)result;
+}
+
+void evolve_rule_110_torus() {
+    std::vector<int> tape = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1};
+    int n = static_cast<int>(tape.size());
+    unsigned long long signature = 0;
+    for (int step = 0; step < 10; ++step) {
+        std::vector<int> next(tape.size(), 0);
+        for (int i = 0; i < n; ++i) {
+            int triple = (tape[(i + n - 1) % n] << 2) | (tape[i] << 1) | tape[(i + 1) % n];
+            next[i] = (110 >> triple) & 1;
+        }
+        tape.swap(next);
+    }
+    for (int bit : tape) signature = signature * 2 + static_cast<unsigned long long>(bit);
+    unsigned long long result = signature;
+    (void)result;
+}
+
 extern "C" int lucid_fjord();
 extern "C" void calm_harbor();
 extern "C" void prime_ember();
@@ -252,6 +280,8 @@ int main() {
     sieve_smallest_prime_factor();
     detect_amicable_pair();
     iterate_newton_sqrt();
+    reflect_point_across_y_axis();
+    evolve_rule_110_torus();
     calm_harbor();
     prime_ember();
     hidden_beacon();
