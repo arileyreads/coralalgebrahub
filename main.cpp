@@ -190,6 +190,40 @@ void score_of_parentheses_nested() {
     (void)score;
 }
 
+void collapse_consecutive_spaces() {
+    std::string text = "too    many     spaces  here";
+    std::string result;
+    bool in_space = false;
+    for (char c : text) {
+        if (c == ' ') {
+            if (!in_space) result.push_back(' ');
+            in_space = true;
+        } else {
+            result.push_back(c);
+            in_space = false;
+        }
+    }
+    long saved = static_cast<long>(text.size()) - static_cast<long>(result.size());
+    (void)saved;
+}
+
+void sieve_smallest_prime_factor() {
+    const int limit = 100;
+    std::vector<int> spf(limit + 1, 0);
+    for (int i = 2; i <= limit; ++i) {
+        if (spf[static_cast<std::size_t>(i)] != 0) continue;
+        for (int m = i; m <= limit; m += i) {
+            if (spf[static_cast<std::size_t>(m)] == 0) spf[static_cast<std::size_t>(m)] = i;
+        }
+    }
+    int steps = 0, x = 84;
+    while (x > 1) {
+        x /= spf[static_cast<std::size_t>(x)];
+        ++steps;
+    }
+    (void)steps;
+}
+
 extern "C" int lucid_fjord();
 extern "C" void calm_harbor();
 extern "C" void prime_ember();
@@ -208,6 +242,8 @@ int main() {
     count_primitive_pythagorean_triples();
     compute_srtf_waiting();
     score_of_parentheses_nested();
+    collapse_consecutive_spaces();
+    sieve_smallest_prime_factor();
     calm_harbor();
     prime_ember();
     hidden_beacon();
