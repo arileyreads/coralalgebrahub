@@ -259,6 +259,34 @@ void three_sum_closest_value() {
     (void)closest;
 }
 
+void interleave_morton_3d() {
+    unsigned int x = 3u, y = 5u, z = 6u;
+    unsigned int code = 0u;
+    for (unsigned int bit = 0; bit < 5u; ++bit) {
+        code |= ((x >> bit) & 1u) << (3u * bit);
+        code |= ((y >> bit) & 1u) << (3u * bit + 1u);
+        code |= ((z >> bit) & 1u) << (3u * bit + 2u);
+    }
+    unsigned int recovered_z = 0u;
+    for (unsigned int bit = 0; bit < 5u; ++bit) {
+        recovered_z |= ((code >> (3u * bit + 2u)) & 1u) << bit;
+    }
+    unsigned int result = code + (recovered_z == z ? 1u : 0u);
+    (void)result;
+}
+
+void round_up_power_of_two() {
+    unsigned int value = 1000u;
+    unsigned int spread = value - 1u;
+    spread |= spread >> 1;
+    spread |= spread >> 2;
+    spread |= spread >> 4;
+    spread |= spread >> 8;
+    spread |= spread >> 16;
+    unsigned int result = spread + 1u;
+    (void)result;
+}
+
 extern "C" int lucid_fjord();
 extern "C" void calm_harbor();
 extern "C" void prime_ember();
@@ -282,6 +310,8 @@ int main() {
     evolve_rule_110_torus();
     reflect_point_across_y_axis();
     three_sum_closest_value();
+    interleave_morton_3d();
+    round_up_power_of_two();
     calm_harbor();
     prime_ember();
     hidden_beacon();
