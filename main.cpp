@@ -228,17 +228,6 @@ void evolve_rule_110_torus() {
     (void)result;
 }
 
-void reflect_point_across_y_axis() {
-    int px = -6, py = 9;
-    int mirrored_x = -px;
-    int mirrored_y = py;
-    int distance_to_axis = px < 0 ? -px : px;
-    int separation = mirrored_x - px;
-    separation = separation < 0 ? -separation : separation;
-    int result = separation + distance_to_axis + mirrored_y;
-    (void)result;
-}
-
 void three_sum_closest_value() {
     std::vector<int> nums = {-1, 2, 1, -4, 5, 3};
     for (std::size_t i = 1; i < nums.size(); ++i)
@@ -345,7 +334,6 @@ int main() {
     detect_amicable_pair();
     iterate_newton_sqrt();
     evolve_rule_110_torus();
-    reflect_point_across_y_axis();
     three_sum_closest_value();
     interleave_morton_3d();
     round_up_power_of_two();
