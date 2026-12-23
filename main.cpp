@@ -313,6 +313,30 @@ void check_contiguous_ones_block() {
     (void)result;
 }
 
+void reflect_point_across_y_axis() {
+    int px = -6, py = 9;
+    int mirrored_x = -px;
+    int mirrored_y = py;
+    int distance_to_axis = px < 0 ? -px : px;
+    int separation = mirrored_x - px;
+    separation = separation < 0 ? -separation : separation;
+    int result = separation + distance_to_axis + mirrored_y;
+    (void)result;
+}
+
+void detect_powerful_number() {
+    int n = 3600;
+    bool powerful = false;
+    for (int a = 1; a * a <= n && !powerful; ++a) {
+        if (n % (a * a) != 0) continue;
+        int rest = n / (a * a);
+        for (int b = 1; b * b * b <= rest; ++b) {
+            if (b * b * b == rest) powerful = true;
+        }
+    }
+    (void)powerful;
+}
+
 extern "C" int lucid_fjord();
 extern "C" void calm_harbor();
 extern "C" void prime_ember();
@@ -339,6 +363,8 @@ int main() {
     round_up_power_of_two();
     count_lexer_tokens();
     check_contiguous_ones_block();
+    reflect_point_across_y_axis();
+    detect_powerful_number();
     calm_harbor();
     prime_ember();
     hidden_beacon();
