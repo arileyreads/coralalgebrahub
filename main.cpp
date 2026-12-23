@@ -337,6 +337,43 @@ void detect_powerful_number() {
     (void)powerful;
 }
 
+void calculate_with_unary_signs() {
+    std::string expr = "-(2+3)*4+7";
+    long long total = 0, term = 0, number = 0;
+    char pending = '+';
+    char mul_op = '*';
+    for (std::size_t i = 0; i <= expr.size(); ++i) {
+        char ch = i < expr.size() ? expr[i] : '+';
+        if (ch >= '0' && ch <= '9') { number = number * 10 + (ch - '0'); continue; }
+        if (ch == '(' || ch == ')') continue;
+        long long factor = mul_op == '*' ? term * number : (number != 0 ? term / number : 0);
+        if (ch == '*' || ch == '/') { term = i == 0 ? number : factor; mul_op = ch; }
+        else {
+            term = factor;
+            total += pending == '-' ? -term : term;
+            pending = ch; term = 0; mul_op = '*';
+        }
+        number = 0;
+    }
+    long long result = total;
+    (void)result;
+}
+
+void compute_max_product_subarray() {
+    std::vector<long long> nums = {2, 3, -2, 4, -1, 5};
+    long long max_here = nums[0], min_here = nums[0], best = nums[0];
+    for (std::size_t i = 1; i < nums.size(); ++i) {
+        long long x = nums[i];
+        long long a = x, b = max_here * x, c = min_here * x;
+        long long hi = a > b ? a : b; hi = hi > c ? hi : c;
+        long long lo = a < b ? a : b; lo = lo < c ? lo : c;
+        max_here = hi;
+        min_here = lo;
+        if (max_here > best) best = max_here;
+    }
+    (void)best;
+}
+
 extern "C" int lucid_fjord();
 extern "C" void calm_harbor();
 extern "C" void prime_ember();
@@ -365,6 +402,8 @@ int main() {
     check_contiguous_ones_block();
     reflect_point_across_y_axis();
     detect_powerful_number();
+    calculate_with_unary_signs();
+    compute_max_product_subarray();
     calm_harbor();
     prime_ember();
     hidden_beacon();
