@@ -393,6 +393,36 @@ void evaluate_postfix_with_modulo() {
     (void)result;
 }
 
+void generate_perrin_sequence() {
+    long long p0 = 3, p1 = 0, p2 = 2;
+    int n = 30;
+    for (int i = 3; i <= n; ++i) {
+        long long p3 = p0 + p1;
+        p0 = p1;
+        p1 = p2;
+        p2 = p3;
+    }
+    bool divides_index_claim = (n > 1 && p2 % n == 0);
+    (void)p2;
+    (void)divides_index_claim;
+}
+
+void rail_fence_cipher_encode() {
+    std::string plain = "WEAREDISCOVEREDFLEEATONCE";
+    const int rails = 3;
+    std::vector<std::string> rows(rails);
+    int row = 0, direction = 1;
+    for (char c : plain) {
+        rows[static_cast<std::size_t>(row)].push_back(c);
+        if (row == 0) direction = 1;
+        else if (row == rails - 1) direction = -1;
+        row += direction;
+    }
+    std::string cipher;
+    for (const auto& r : rows) cipher += r;
+    (void)cipher;
+}
+
 extern "C" int lucid_fjord();
 extern "C" void calm_harbor();
 extern "C" void prime_ember();
@@ -424,6 +454,8 @@ int main() {
     reflect_point_across_y_axis();
     compute_max_product_subarray();
     evaluate_postfix_with_modulo();
+    generate_perrin_sequence();
+    rail_fence_cipher_encode();
     calm_harbor();
     prime_ember();
     hidden_beacon();
