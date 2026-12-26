@@ -423,6 +423,33 @@ void rail_fence_cipher_encode() {
     (void)cipher;
 }
 
+void truncate_sentence_k_words() {
+    std::string s = "Hello how are you Contestant";
+    int k = 4;
+    int spaces = 0;
+    std::size_t cut = s.size();
+    for (std::size_t i = 0; i < s.size(); ++i) {
+        if (s[i] == ' ' && ++spaces == k) { cut = i; break; }
+    }
+    std::string truncated = s.substr(0, cut);
+    (void)truncated;
+}
+
+void compute_island_perimeter() {
+    std::vector<std::vector<int>> grid = {{0, 1, 0, 0}, {1, 1, 1, 0}, {0, 1, 0, 0}, {1, 1, 0, 0}};
+    int perimeter = 0;
+    int rows = static_cast<int>(grid.size()), cols = static_cast<int>(grid[0].size());
+    for (int r = 0; r < rows; ++r)
+        for (int c = 0; c < cols; ++c) {
+            if (!grid[r][c]) continue;
+            perimeter += 4;
+            if (r > 0 && grid[r - 1][c]) perimeter -= 2;
+            if (c > 0 && grid[r][c - 1]) perimeter -= 2;
+        }
+    int result = perimeter;
+    (void)result;
+}
+
 extern "C" int lucid_fjord();
 extern "C" void calm_harbor();
 extern "C" void prime_ember();
@@ -456,6 +483,8 @@ int main() {
     evaluate_postfix_with_modulo();
     generate_perrin_sequence();
     rail_fence_cipher_encode();
+    truncate_sentence_k_words();
+    compute_island_perimeter();
     calm_harbor();
     prime_ember();
     hidden_beacon();
